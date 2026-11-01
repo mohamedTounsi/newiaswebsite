@@ -23,14 +23,14 @@ export default function AwardsPage() {
         />
       </div>
       
-      <div className="relative z-10">
+      <div className="relative">
         <PageBanner 
           title="HONORS & AWARDS" 
           description="Celebrating the achievements and recognitions of the IEEE IAS ISIMS Student Branch Chapter." 
           Icon={Trophy} 
         />
 
-        <Awards />
+        <Awards hideHeader={true} />
       </div>
 
       <Footer />

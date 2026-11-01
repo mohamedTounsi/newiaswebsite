@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function PageBanner({ title, description, Icon }) {
   return (
-    <section className="relative py-16 lg:py-20 overflow-hidden">
+    <section className="relative py-10 sm:py-16 lg:py-20 overflow-hidden">
       {/* SCOPED BACKGROUND */}
       <div
         className="absolute inset-0 z-0"
@@ -13,7 +13,6 @@ export default function PageBanner({ title, description, Icon }) {
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
-          backgroundAttachment: "fixed",
         }}
       />
 
@@ -22,13 +21,13 @@ export default function PageBanner({ title, description, Icon }) {
         className="absolute inset-0 z-0"
         style={{
           background:
-            "linear-gradient(135deg, rgba(35,129,85,0.85) 0%, rgba(106,170,138,0.75) 100%)",
+            "linear-gradient(135deg, rgba(35,129,85,0.88) 0%, rgba(106,170,138,0.78) 100%)",
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex items-center justify-between gap-12">
-          <div className="flex items-stretch gap-8 max-w-2xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="flex items-center justify-between gap-6 md:gap-12">
+          <div className="flex items-stretch gap-6 md:gap-8 max-w-2xl">
             {/* Softened Vertical Accent Line */}
             <motion.div 
               initial={{ scaleY: 0 }}
@@ -42,7 +41,7 @@ export default function PageBanner({ title, description, Icon }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-4xl md:text-5xl font-light text-white mb-3 tracking-[0.08em] uppercase"
+                className="text-2xl sm:text-4xl md:text-5xl font-light text-white mb-2 sm:mb-3 tracking-[0.08em] uppercase"
                 style={{ textShadow: "0 2px 10px rgba(0,0,0,0.1)" }}
               >
                 {title}
@@ -52,7 +51,7 @@ export default function PageBanner({ title, description, Icon }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-sm md:text-base text-white/80 font-light max-w-xl leading-relaxed tracking-wide"
+                className="text-xs sm:text-sm md:text-base text-white/85 font-light max-w-xl leading-relaxed tracking-wide"
               >
                 {description}
               </motion.p>

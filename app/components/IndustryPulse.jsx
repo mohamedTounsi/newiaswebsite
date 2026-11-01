@@ -62,8 +62,8 @@ export default function IndustryPulse() {
              <span className="text-xs uppercase tracking-[0.3em] font-medium">Our Impact</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-black uppercase tracking-wide leading-tight mb-4">
-            IAS ISIMS<br className="hidden xl:block" />
-            <span className="font-light">IN NUMBERS</span>
+            IAS ISIMS{" "}<br className="hidden xl:block" />
+            <span className="font-light">IN NUMBER</span>
           </h2>
           <p className="text-white/80 text-sm font-light tracking-wide leading-relaxed max-w-md mx-auto xl:mx-0">
             Quantifiable metrics demonstrating our continuous commitment to industrial excellence.
