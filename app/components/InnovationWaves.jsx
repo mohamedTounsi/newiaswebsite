@@ -9,16 +9,12 @@ export default function InnovationWaves() {
   const isInView = useInView(ref, { once: true, margin: "-10%" });
 
   return (
-    <section ref={ref} className="relative py-20 md:py-24 overflow-hidden flex items-center justify-center">
+    <section id="join" ref={ref} className="relative py-20 md:py-24 overflow-hidden flex items-center justify-center">
       {/* SCOPED BACKGROUND */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 bg-center bg-no-repeat bg-cover bg-scroll md:bg-fixed"
         style={{
           backgroundImage: "url('/bg.webp')",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundAttachment: "fixed",
         }}
       />
 
@@ -59,14 +55,11 @@ export default function InnovationWaves() {
           className="mt-6 md:mt-8 flex flex-col items-center w-full"
         >
           <div className="relative group inline-block">
-            {/* L corner accents for the button */}
-            <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-white group-hover:border-[#238155] group-hover:-top-3 group-hover:-left-3 transition-all duration-300 opacity-0 group-hover:opacity-100 z-20" />
-            <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-white group-hover:border-[#238155] group-hover:-bottom-3 group-hover:-right-3 transition-all duration-300 opacity-0 group-hover:opacity-100 z-20" />
-            
             <a
               target="_blank"
+              rel="noopener noreferrer"
               href="https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMIA034"
-              className="relative flex items-center justify-center gap-4 px-10 md:px-14 py-4 md:py-5 bg-white text-[#166534] hover:bg-[#bbf7d0] transition-colors duration-500 rounded-none shadow-2xl z-10"
+              className="relative flex items-center justify-center gap-4 px-10 md:px-14 py-4 md:py-5 bg-white text-[#166534] hover:bg-[#bbf7d0] transition-all duration-300 rounded-none shadow-2xl z-10"
             >
               <span className="text-[10px] md:text-xs tracking-[0.2em] font-bold uppercase">
                 Become an IAS Member

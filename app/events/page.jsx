@@ -72,7 +72,7 @@ export default function EventsLanding() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.6 }}
                 transition={{ delay: 0.4 + i * 0.1 }}
-                className="text-[9px] sm:text-[10px] tracking-[0.3em] md:tracking-[0.6em] text-[#6aaa8a] font-bold uppercase mb-1.5 sm:mb-2"
+                className="text-[9px] sm:text-[10px] tracking-[0.3em] md:tracking-[0.6em] text-[#4a7a60] font-bold uppercase mb-1.5 sm:mb-2"
               >
                 {item.subtitle}
               </motion.span>
@@ -90,7 +90,7 @@ export default function EventsLanding() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.8 }}
                 transition={{ delay: 0.6 + i * 0.1 }}
-                className="text-xs text-[#6aaa8a] font-bold leading-relaxed tracking-wide mb-6 sm:mb-8 md:mb-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 line-clamp-3 sm:line-clamp-none"
+                className="text-xs text-[#4a7a60] font-bold leading-relaxed tracking-wide mb-6 sm:mb-8 md:mb-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 line-clamp-3 sm:line-clamp-none"
               >
                 {item.desc}
               </motion.p>

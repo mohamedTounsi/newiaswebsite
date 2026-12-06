@@ -8,6 +8,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import IndustryPulse from './components/IndustryPulse';
 import InnovationWaves from './components/InnovationWaves';
+import ScrollSpine from './components/ScrollSpine';
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
         <InnovationWaves/>
         <Contact/>
         <Footer/>
+        <ScrollSpine />
 
     </div>
   );

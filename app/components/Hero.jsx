@@ -2,42 +2,45 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export default function Hero() {
   const [headerHeight, setHeaderHeight] = useState(90);
-  const [bgImage, setBgImage] = useState("hero1.JPG");
   const socials = [
     {
+      label: "Facebook",
       icon: FaFacebook,
       href: "https://www.facebook.com/profile.php?id=61572324778458",
     },
     {
+      label: "Instagram",
       icon: FaInstagram,
-      href: "https://www.instagram.com/ieee_ias_isims/", // change this
+      href: "https://www.instagram.com/ieee_ias_isims/",
     },
     {
+      label: "LinkedIn",
       icon: FaLinkedin,
-      href: "https://www.linkedin.com/company/ieee-ias-isims-sbc/", // change this
+      href: "https://www.linkedin.com/company/ieee-ias-isims-sbc/",
     },
   ];
 
   useEffect(() => {
     const header = document.querySelector("header");
-    if (header) setHeaderHeight(header.offsetHeight);
-  }, []);
-
-  useEffect(() => {
-    const updateImage = () => {
-      setBgImage(window.innerWidth < 768 ? "hero2.JPG" : "hero1.JPG");
-    };
-    updateImage();
-    window.addEventListener("resize", updateImage);
-    return () => window.removeEventListener("resize", updateImage);
+    if (!header) return;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) {
+        setHeaderHeight(Math.round(entry.target.getBoundingClientRect().height));
+      }
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div id="hero" className="relative w-full overflow-hidden">
       <div
         className="relative"
         style={{ height: `calc(100vh - ${headerHeight}px)` }}
@@ -45,7 +48,7 @@ export default function Hero() {
         {/* Background */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(/${bgImage})` }}
+          style={{ backgroundImage: "url('/hero-main.jpg')" }}
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/10" />
 
@@ -54,9 +57,78 @@ export default function Hero() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to right, rgba(106,170,138,0.08), transparent)",
+                "linear-gradient(to right, rgba(8,28,18,0.68), rgba(106,170,138,0.08))",
             }}
           />
+        </div>
+
+        {/* HERO CONTENT (Headline, Subtitle, CTAs) */}
+        <div className="relative z-20 h-full max-w-[1400px] mx-auto px-6 sm:px-14 lg:px-20 flex items-center pt-14 pb-20">
+          <div className="max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/10 backdrop-blur-md border border-white/15 mb-6"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" />
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] font-medium text-[#d1fae5]">
+                Industry Applications Society
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="text-white leading-[1.08] tracking-tight mb-5"
+              style={{
+                fontSize: "clamp(2.25rem, 5.2vw, 4.25rem)",
+                fontWeight: 300,
+              }}
+            >
+              
+              Built for Industry {" "}<br></br>
+              <span className="block sm:inline font-semibold text-[#4ade80]">
+                wired for change
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.2 }}
+              className="text-sm sm:text-base text-white/85 font-light leading-relaxed max-w-xl mb-8"
+            >
+              Bridging academia and industry at ISIMS through hands-on technical
+              workshops, global IEEE collaborations, and innovation programs.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-3.5"
+            >
+              <Link
+                href="/events/"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#238155] hover:bg-[#1a6a48] text-white text-xs uppercase tracking-[0.22em] font-semibold transition-all duration-300 shadow-[0_10px_30px_rgba(35,129,85,0.45)] hover:shadow-[0_14px_36px_rgba(52,211,153,0.45)]"
+              >
+                Explore Events
+                <ArrowRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
+
+              <Link
+                href="/about/"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/25 hover:border-[#4ade80]/60 text-white text-xs uppercase tracking-[0.22em] font-medium transition-all duration-300"
+              >
+                About Us
+              </Link>
+            </motion.div>
+          </div>
         </div>
 
         {/* TOP LEFT TITLE */}
@@ -96,11 +168,12 @@ export default function Hero() {
         </motion.div>
 
         {/* SOCIAL ICONS */}
-        <div className="absolute z-30 flex flex-col gap-4 right-4 sm:right-6 md:right-8 top-6 md:top-1/2 md:-translate-y-1/2">
-          {socials.map(({ icon: Icon, href }, i) => (
+        <div className="absolute z-30 flex flex-col gap-4 right-4 sm:right-6 md:right-8 top-6 md:top-[26%] md:-translate-y-1/2">
+          {socials.map(({ label, icon: Icon, href }, i) => (
             <motion.a
-              key={i}
+              key={label}
               href={href}
+              aria-label={`IEEE IAS ISIMS on ${label}`}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, x: 14 }}

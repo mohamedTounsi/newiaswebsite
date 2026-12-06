@@ -58,20 +58,27 @@ export default function Contact() {
 
       <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* HEADER */}
-        <motion.div {...fadeUp(0)} className="flex items-center gap-4 mb-8">
-          <div className="w-8 h-[2px] bg-[#238155]" />
-          <span className="text-[10px] md:text-xs tracking-[0.4em] font-bold text-[#238155] uppercase">
+        <motion.div {...fadeUp(0)} className="flex items-center gap-3 mb-6">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#238155]" />
+          <span className="text-[10px] uppercase tracking-[0.45em] font-medium text-[#238155]">
             Initiate Contact
           </span>
-          <div className="flex-1 h-[1px] bg-[#238155]/10" />
+          <div className="flex-1 h-px bg-[#238155]/15" />
         </motion.div>
 
         {/* HEADING */}
         <motion.h2
           {...fadeUp(0.06)}
-          className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[1] mb-12 text-[#0f3d25]"
+          className="mb-12 leading-[1.1]"
+          style={{
+            fontSize: "clamp(2.2rem, 4vw, 3.6rem)",
+            fontWeight: 300,
+            color: "#0f3d25",
+            letterSpacing: "-0.025em",
+          }}
         >
-          Get In <span className="text-transparent" style={{ WebkitTextStroke: '2px #238155' }}>Touch</span>
+          Get In{" "}
+          <span style={{ fontWeight: 700, color: "#238155" }}>Touch</span>
         </motion.h2>
 
         {/* INFO CARDS */}
@@ -80,23 +87,19 @@ export default function Contact() {
             <motion.div
               key={i}
               {...fadeUp(0.1 + i * 0.1)}
-              className="group relative bg-white border border-[#238155]/20 p-5 md:p-8 hover:-translate-y-1 transition-all duration-300 flex items-center md:block"
+              className="group relative bg-white border border-[#238155]/15 hover:border-[#238155]/45 p-5 md:p-8 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(35,129,85,0.12)] transition-all duration-300 flex items-center md:block"
             >
-              {/* L Corner Accents */}
-              <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#238155] opacity-0 group-hover:opacity-100 group-hover:-top-2 group-hover:-left-2 transition-all duration-300" />
-              <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#238155] opacity-0 group-hover:opacity-100 group-hover:-bottom-2 group-hover:-right-2 transition-all duration-300" />
-
               {/* Icon */}
-              <div className="flex-shrink-0 w-12 h-12 bg-[#238155]/5 border border-[#238155]/20 flex items-center justify-center mr-4 md:mr-0 md:mb-6 group-hover:bg-[#238155]/10 transition-colors duration-300">
-                <item.icon size={20} className="text-[#238155]" strokeWidth={1.5} />
+              <div className="flex-shrink-0 w-12 h-12 bg-[#238155]/8 border border-[#238155]/15 flex items-center justify-center mr-4 md:mr-0 md:mb-6 group-hover:bg-[#238155]/15 transition-colors duration-300">
+                <item.icon size={20} className="text-[#238155]" strokeWidth={1.6} />
               </div>
 
               {/* Text */}
               <div>
-                <p className="text-[10px] uppercase tracking-[0.35em] font-bold text-[#6aaa8a] mb-1 md:mb-2">
+                <p className="text-[10px] uppercase tracking-[0.35em] font-semibold text-[#4a7a60] mb-1 md:mb-2">
                   {item.title}
                 </p>
-                <p className="text-xs sm:text-sm md:text-base font-bold text-[#0f3d25] break-all sm:break-normal">
+                <p className="text-xs sm:text-sm md:text-base font-semibold text-[#0f3d25] break-words">
                   {item.details}
                 </p>
               </div>
@@ -110,13 +113,10 @@ export default function Contact() {
           {/* FORM */}
           <motion.div
             {...fadeUp(0.2)}
-            className="bg-white border border-[#238155]/20 p-8 md:p-10 relative group"
+            className="bg-white border border-[#238155]/15 p-8 md:p-10 relative group shadow-[0_4px_24px_rgba(35,129,85,0.05)]"
           >
-            {/* Corner accent */}
-            <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#238155]/20 group-hover:border-[#238155]/50 transition-colors duration-300" />
-            
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-10 h-10 bg-[#238155]/5 border border-[#238155]/20 flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#238155]/8 border border-[#238155]/15 flex items-center justify-center">
                 <Send size={16} className="text-[#238155]" />
               </div>
               <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-[#0f3d25]">
@@ -131,7 +131,7 @@ export default function Contact() {
                   { label: "Email", name: "email", type: "email", placeholder: "Your Email" },
                 ].map((f) => (
                   <div key={f.name}>
-                    <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#6aaa8a] mb-2">
+                    <label className="block text-[10px] uppercase tracking-[0.3em] font-semibold text-[#4a7a60] mb-2">
                       {f.label}
                     </label>
                     <input
@@ -141,14 +141,14 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       placeholder={f.placeholder}
-                      className="w-full bg-[#f8faf9] border border-[#238155]/20 px-4 py-3 text-sm text-[#0f3d25] focus:border-[#238155] focus:ring-1 focus:ring-[#238155] transition-all outline-none placeholder:text-[#6aaa8a]/50"
+                      className="w-full bg-[#f8faf9] border border-[#238155]/20 px-4 py-3 text-sm text-[#0f3d25] focus:border-[#238155] focus:ring-1 focus:ring-[#238155] transition-all outline-none placeholder:text-[#4a7a60]/55"
                     />
                   </div>
                 ))}
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#6aaa8a] mb-2">
+                <label className="block text-[10px] uppercase tracking-[0.3em] font-semibold text-[#4a7a60] mb-2">
                   Subject
                 </label>
                 <input
@@ -158,12 +158,12 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   placeholder="Subject"
-                  className="w-full bg-[#f8faf9] border border-[#238155]/20 px-4 py-3 text-sm text-[#0f3d25] focus:border-[#238155] focus:ring-1 focus:ring-[#238155] transition-all outline-none placeholder:text-[#6aaa8a]/50"
+                  className="w-full bg-[#f8faf9] border border-[#238155]/20 px-4 py-3 text-sm text-[#0f3d25] focus:border-[#238155] focus:ring-1 focus:ring-[#238155] transition-all outline-none placeholder:text-[#4a7a60]/55"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#6aaa8a] mb-2">
+                <label className="block text-[10px] uppercase tracking-[0.3em] font-semibold text-[#4a7a60] mb-2">
                   Message
                 </label>
                 <textarea
@@ -173,18 +173,14 @@ export default function Contact() {
                   required
                   rows={5}
                   placeholder="Your message here..."
-                  className="w-full bg-[#f8faf9] border border-[#238155]/20 px-4 py-3 text-sm text-[#0f3d25] focus:border-[#238155] focus:ring-1 focus:ring-[#238155] transition-all outline-none resize-none placeholder:text-[#6aaa8a]/50"
+                  className="w-full bg-[#f8faf9] border border-[#238155]/20 px-4 py-3 text-sm text-[#0f3d25] focus:border-[#238155] focus:ring-1 focus:ring-[#238155] transition-all outline-none resize-none placeholder:text-[#4a7a60]/55"
                 />
               </div>
 
               <div className="relative group/btn inline-block mt-2 w-full md:w-auto">
-                {/* L corner accents for the button */}
-                <div className="absolute -top-2 -left-2 w-3 h-3 border-t-2 border-l-2 border-[#238155] group-hover/btn:-top-3 group-hover/btn:-left-3 transition-all duration-300 opacity-0 group-hover/btn:opacity-100 z-20" />
-                <div className="absolute -bottom-2 -right-2 w-3 h-3 border-b-2 border-r-2 border-[#238155] group-hover/btn:-bottom-3 group-hover/btn:-right-3 transition-all duration-300 opacity-0 group-hover/btn:opacity-100 z-20" />
-                
                 <button
                   type="submit"
-                  className="relative w-full md:w-auto px-10 py-4 flex items-center justify-center gap-3 bg-[#238155] text-white hover:bg-[#1a6a48] transition-colors duration-300 font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs z-10 shadow-lg shadow-[#238155]/20"
+                  className="relative w-full md:w-auto px-10 py-4 flex items-center justify-center gap-3 bg-[#238155] text-white hover:bg-[#1a6a48] transition-all duration-300 font-semibold uppercase tracking-[0.25em] text-[10px] md:text-xs z-10 shadow-lg shadow-[#238155]/25 hover:shadow-[#238155]/40"
                 >
                   {sent ? (
                     "Message Sent ✓"
@@ -202,25 +198,25 @@ export default function Contact() {
           {/* MAP */}
           <motion.div
             {...fadeUp(0.3)}
-            className="bg-white border border-[#238155]/20 flex flex-col relative group p-2"
+            className="bg-white border border-[#238155]/15 flex flex-col relative group p-2.5 shadow-[0_4px_24px_rgba(35,129,85,0.05)]"
           >
             {/* Map header */}
-            <div className="flex items-center gap-4 px-6 py-6 border-b border-[#238155]/10 mb-2">
-              <div className="w-10 h-10 bg-[#238155]/5 border border-[#238155]/20 flex items-center justify-center">
+            <div className="flex items-center gap-4 px-5 py-5 border-b border-[#238155]/10 mb-2">
+              <div className="w-10 h-10 bg-[#238155]/8 border border-[#238155]/15 flex items-center justify-center">
                 <MapPin size={16} className="text-[#238155]" />
               </div>
               <div>
                 <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-[#0f3d25]">
                   Our Location
                 </h3>
-                <p className="text-[10px] text-[#6aaa8a] mt-1 font-bold">
+                <p className="text-[11px] text-[#4a7a60] mt-1 font-medium">
                   ISIMS, Pôle Technologique de Sfax
                 </p>
               </div>
             </div>
 
             {/* Map embed */}
-            <div className="flex-1 min-h-[300px] lg:min-h-0 relative border border-[#238155]/10">
+            <div className="flex-1 min-h-[300px] lg:min-h-0 relative overflow-hidden border border-[#238155]/10">
               <iframe
                 title="ISIMS Location"
                 src="https://maps.google.com/maps?q=34.83882,10.75725&z=16&output=embed"

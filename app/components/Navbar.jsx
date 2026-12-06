@@ -165,7 +165,7 @@ export default function Header() {
                   duration: 0.6,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative overflow-hidden text-white text-[11px] uppercase tracking-[0.2em] font-light px-8 py-3 rounded-none border border-[#238155] transition-all duration-300 cursor-pointer group"
+                className="relative overflow-hidden text-white text-[11px] uppercase tracking-[0.2em] font-medium px-8 py-3 rounded-none border border-[#238155] transition-all duration-300 cursor-pointer group"
                 style={{ backgroundColor: "#238155" }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = "transparent";
@@ -176,7 +176,7 @@ export default function Header() {
                   e.currentTarget.style.color = "white";
                 }}
               >
-                Join OUR SBC
+                Join Our SBC
               </motion.button>
             </a>
           </div>
@@ -184,7 +184,7 @@ export default function Header() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-sm cursor-pointer transition-opacity duration-200 hover:opacity-50"
+            className="lg:hidden p-2 cursor-pointer transition-opacity duration-200 hover:opacity-50"
             aria-label="Toggle menu"
             style={{ color: "#238155" }}
           >
@@ -275,7 +275,7 @@ export default function Header() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="w-full block text-left py-4 text-[13px] uppercase tracking-[0.2em] font-light border-b transition-all duration-200 cursor-pointer"
                         style={{
-                          color: active ? "#238155" : "#6aaa8a",
+                          color: active ? "#238155" : "#4a7a60",
                           borderColor: "rgba(35,129,85,0.07)",
                         }}
                       >
@@ -296,7 +296,7 @@ export default function Header() {
                       duration: 0.4,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="mt-6 w-full text-white text-xs uppercase tracking-widest font-light py-3.5 cursor-pointer transition-all duration-300"
+                    className="mt-6 w-full text-white text-xs uppercase tracking-widest font-medium py-3.5 cursor-pointer transition-all duration-300"
                     style={{
                       backgroundColor: "#238155",
                       letterSpacing: "0.14em",
@@ -308,7 +308,7 @@ export default function Header() {
                       (e.currentTarget.style.backgroundColor = "#238155")
                     }
                   >
-                    JOIN OUR SBC
+                    Join Our SBC
                   </motion.button>
                 </a>
               </div>

@@ -7,6 +7,7 @@ import PageBanner from "../components/PageBanner";
 import { Info, Cpu, Network, FlaskConical, Target, Eye, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import CursorSkewCard from "../components/CursorSkewCard";
 
 const offerings = [
   {
@@ -60,14 +61,20 @@ export default function AboutPage() {
               
               <motion.h2 
                 {...fadeUp(0.1)}
-                className="text-4xl md:text-5xl lg:text-6xl font-black text-[#0f3d25] mb-8 leading-none tracking-tighter uppercase"
+                className="mb-8 leading-[1.1]"
+                style={{
+                  fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)",
+                  fontWeight: 300,
+                  color: "#0f3d25",
+                  letterSpacing: "-0.025em",
+                }}
               >
-                Who Are <span className="text-transparent" style={{ WebkitTextStroke: '2px #238155' }}>We?</span>
+                Who Are <span style={{ fontWeight: 700, color: "#238155" }}>We?</span>
               </motion.h2>
               
               <motion.p 
                 {...fadeUp(0.2)}
-                className="text-sm md:text-base text-[#6aaa8a] font-bold leading-[1.8] mb-12 max-w-2xl"
+                className="text-sm md:text-base text-[#4a7a60] font-normal leading-[1.8] mb-12 max-w-2xl"
               >
                 Our IEEE IAS ISIMS chapter is committed to upholding the principles of industry and technology — providing members with an enriching journey through workshops, conferences, competitions, and global collaborations. We equip future leaders with the skills and connections they need to excel.
               </motion.p>
@@ -77,19 +84,22 @@ export default function AboutPage() {
                   <motion.div
                     key={i}
                     {...fadeUp(0.3 + i * 0.1)}
-                    className="p-5 md:p-8 bg-white border border-[#238155]/20 hover:-translate-y-1 transition-all duration-300 flex items-center md:block group relative"
+                    className="h-full"
                   >
-                    {/* L Corner Accents */}
-                    <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#238155] opacity-0 group-hover:opacity-100 group-hover:-top-2 group-hover:-left-2 transition-all duration-300" />
-                    <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#238155] opacity-0 group-hover:opacity-100 group-hover:-bottom-2 group-hover:-right-2 transition-all duration-300" />
-
-                    <div className="flex-shrink-0 w-12 h-12 bg-[#238155]/5 border border-[#238155]/20 flex items-center justify-center mr-4 md:mr-0 md:mb-6 group-hover:bg-[#238155]/10 transition-all text-[#238155]">
-                      <item.icon size={20} strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <h3 className="text-[10px] uppercase tracking-widest font-bold text-[#0f3d25] mb-1 md:mb-2">{item.label}</h3>
-                      <p className="text-xs text-[#6aaa8a] font-bold break-all sm:break-normal">{item.desc}</p>
-                    </div>
+                    <CursorSkewCard
+                      className="group relative h-full"
+                      haloClassName="-inset-3 blur-xl"
+                    >
+                      <div className="relative z-10 h-full p-5 md:p-8 bg-white border border-[#238155]/15 group-hover:border-[#22c55e]/60 group-hover:shadow-[0_16px_42px_-6px_rgba(34,197,94,0.48),0_0_32px_rgba(52,211,153,0.38),0_4px_14px_rgba(35,129,85,0.2)] transition-all duration-300 flex items-center md:block">
+                        <div className="flex-shrink-0 w-12 h-12 bg-[#238155]/8 border border-[#238155]/15 flex items-center justify-center mr-4 md:mr-0 md:mb-6 group-hover:bg-[#238155]/15 group-hover:scale-110 transition-all duration-300 text-[#238155]">
+                          <item.icon size={20} strokeWidth={1.5} />
+                        </div>
+                        <div>
+                          <h3 className="text-[10px] uppercase tracking-widest font-bold text-[#0f3d25] mb-1 md:mb-2">{item.label}</h3>
+                          <p className="text-xs text-[#4a7a60] font-normal leading-relaxed">{item.desc}</p>
+                        </div>
+                      </div>
+                    </CursorSkewCard>
                   </motion.div>
                 ))}
               </div>
@@ -99,22 +109,21 @@ export default function AboutPage() {
               {...fadeUp(0.4)}
               className="lg:w-2/5 order-1 lg:order-2 w-full flex justify-center"
             >
-              <div className="relative group w-full max-w-[450px]">
-                {/* L Corner framing for the logo */}
-                <div className="absolute top-0 left-0 w-12 h-12 border-t-4 border-l-4 border-[#238155] transition-all duration-700 group-hover:-top-4 group-hover:-left-4 z-20" />
-                <div className="absolute bottom-0 right-0 w-12 h-12 border-b-4 border-r-4 border-[#238155] transition-all duration-700 group-hover:-bottom-4 group-hover:-right-4 z-20" />
-                
-                <div className="relative aspect-square bg-[#f8faf9] flex items-center justify-center overflow-hidden border border-[#238155]/20 p-8 shadow-xl">
-                  <div className="absolute inset-0 bg-[#238155]/5 opacity-40" />
+              <CursorSkewCard
+                className="group relative w-full max-w-[450px]"
+                haloClassName="-inset-5 blur-2xl"
+              >
+                <div className="relative z-10 aspect-square bg-[#f8faf9] flex items-center justify-center overflow-hidden border border-[#238155]/15 group-hover:border-[#22c55e]/60 p-8 shadow-xl group-hover:shadow-[0_22px_65px_-8px_rgba(34,197,94,0.55),0_0_48px_rgba(52,211,153,0.42)] transition-all duration-500">
+                  <div className="absolute inset-0 bg-[#238155]/5 opacity-40 group-hover:opacity-80 transition-opacity duration-500" />
                   <Image 
                     src="/logoiasjdid.png" 
                     alt="IEEE IAS Logo" 
                     width={400} 
                     height={400} 
-                    className="object-contain relative z-10 w-full h-auto group-hover:scale-105 transition-transform duration-700" 
+                    className="object-contain relative z-10 w-full h-auto group-hover:scale-105 transition-all duration-700 group-hover:drop-shadow-[0_12px_36px_rgba(34,197,94,0.55)]" 
                   />
                 </div>
-              </div>
+              </CursorSkewCard>
             </motion.div>
           </div>
         </div>
@@ -129,6 +138,7 @@ export default function AboutPage() {
             src="/bg.webp" 
             alt="Background"
             fill
+            sizes="100vw"
             className="object-cover opacity-15 grayscale"
             priority
           />
@@ -144,8 +154,17 @@ export default function AboutPage() {
                 <span className="text-[10px] uppercase tracking-[0.5em] text-[#238155] font-bold">Our Values</span>
                 <div className="w-8 h-[2px] bg-[#238155] md:hidden" />
               </motion.div>
-              <motion.h2 {...fadeUp(0.1)} className="text-4xl md:text-5xl font-black text-[#0f3d25] uppercase tracking-tighter">
-                Strategic <span className="text-transparent" style={{ WebkitTextStroke: '2px #238155' }}>Foundation</span>
+              <motion.h2
+                {...fadeUp(0.1)}
+                className="leading-[1.1]"
+                style={{
+                  fontSize: "clamp(2rem, 4vw, 3.2rem)",
+                  fontWeight: 300,
+                  color: "#0f3d25",
+                  letterSpacing: "-0.025em",
+                }}
+              >
+                Strategic <span style={{ fontWeight: 700, color: "#238155" }}>Foundation</span>
               </motion.h2>
             </div>
             <div className="h-[2px] flex-1 bg-[#238155]/20 hidden md:block" />
@@ -160,18 +179,15 @@ export default function AboutPage() {
               <motion.div
                 key={i}
                 {...fadeUp(i * 0.1)}
-                className="group flex flex-row md:flex-col items-center md:items-start gap-6 bg-white border border-[#238155]/20 p-6 md:p-10 hover:-translate-y-1 transition-all duration-300 shadow-lg relative"
+                className="group flex flex-row md:flex-col items-center md:items-start gap-6 bg-white border border-[#238155]/15 hover:border-[#238155]/45 p-6 md:p-10 hover:-translate-y-1 transition-all duration-300 shadow-[0_8px_30px_rgba(35,129,85,0.08)] hover:shadow-[0_16px_40px_rgba(35,129,85,0.16)] relative"
               >
-                {/* L Corners */}
-                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#238155] opacity-0 group-hover:opacity-100 group-hover:-top-2 group-hover:-right-2 transition-all duration-300" />
-                
-                <div className="flex-shrink-0 w-16 h-16 bg-[#238155]/5 border border-[#238155]/20 flex items-center justify-center text-[#238155] group-hover:bg-[#238155] group-hover:text-white transition-all duration-500">
+                <div className="flex-shrink-0 w-16 h-16 bg-[#238155]/8 border border-[#238155]/15 flex items-center justify-center text-[#238155] group-hover:bg-[#238155] group-hover:text-white transition-all duration-500">
                   <v.icon size={28} strokeWidth={1.5} />
                 </div>
                 
                 <div className="flex-1">
                   <h3 className="text-sm md:text-lg font-black text-[#0f3d25] tracking-[0.2em] uppercase mb-1 md:mb-3">{v.title}</h3>
-                  <p className="text-xs text-[#6aaa8a] font-bold leading-relaxed">{v.desc}</p>
+                  <p className="text-xs text-[#4a7a60] font-normal leading-relaxed">{v.desc}</p>
                 </div>
 
                 {/* Decorative Line on desktop */}

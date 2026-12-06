@@ -205,7 +205,7 @@ function AwardCard({ award, index, onClick }) {
         <div className="p-4 sm:p-5 flex-grow flex flex-col border-t border-[#238155]/10">
           <div className="flex items-center gap-2 mb-2 sm:mb-3">
             <Trophy size={13} className="text-[#238155]" />
-            <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-bold text-[#6aaa8a]">
+            <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-bold text-[#4a7a60]">
               Honors & Recognition
             </p>
           </div>

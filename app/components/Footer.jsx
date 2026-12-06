@@ -48,7 +48,7 @@ export default function Footer() {
                 className="h-16 w-auto object-contain"
               />
             </div>
-            <p className="text-xs font-bold text-[#6aaa8a] leading-relaxed uppercase tracking-[0.2em] max-w-sm">
+            <p className="text-xs font-bold text-[#4a7a60] leading-relaxed uppercase tracking-[0.2em] max-w-sm">
               IEEE Industry Applications Society
               <br />
               ISIMS Student Branch
@@ -148,7 +148,7 @@ export default function Footer() {
                   <MdLocationOn className="w-3.5 h-3.5 text-[#238155]" />
                 </div>
                 <p className="text-xs font-bold text-[#0f3d25] uppercase tracking-widest group-hover:text-[#238155] transition-colors">
-                  Sfax, rue Tunis klm 11
+                  Sfax, rue Tunis km 11
                 </p>
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function Footer() {
           className="flex flex-col gap-6"
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-[10px] font-bold text-[#6aaa8a] uppercase tracking-[0.2em] text-center md:text-left">
+            <p className="text-[10px] font-bold text-[#4a7a60] uppercase tracking-[0.2em] text-center md:text-left">
               © {new Date().getFullYear()} IEEE ISIMS SB. <br className="md:hidden" /> All systems operational.
             </p>
 
@@ -190,13 +190,13 @@ export default function Footer() {
             <div className="flex gap-6">
               <Link
                 href="/privacy"
-                className="text-[10px] font-bold text-[#6aaa8a] hover:text-[#238155] transition-colors duration-300 uppercase tracking-[0.2em]"
+                className="text-[10px] font-bold text-[#4a7a60] hover:text-[#238155] transition-colors duration-300 uppercase tracking-[0.2em]"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="text-[10px] font-bold text-[#6aaa8a] hover:text-[#238155] transition-colors duration-300 uppercase tracking-[0.2em]"
+                className="text-[10px] font-bold text-[#4a7a60] hover:text-[#238155] transition-colors duration-300 uppercase tracking-[0.2em]"
               >
                 Terms of Use
               </Link>
@@ -205,7 +205,7 @@ export default function Footer() {
 
           {/* Developer Credit */}
           <div className="text-center pt-4 border-t border-[#238155]/10 mt-2">
-            <p className="text-[10px] font-bold text-[#6aaa8a] uppercase tracking-widest">
+            <p className="text-[10px] font-bold text-[#4a7a60] uppercase tracking-widest">
               Developed by{" "}
               <a
                 href="https://portfoliomt-kohl.vercel.app/"

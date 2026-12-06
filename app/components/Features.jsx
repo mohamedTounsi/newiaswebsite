@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Cpu, Network, FlaskConical, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import CursorSkewCard from "./CursorSkewCard";
 
 const offerings = [
   {
@@ -100,7 +101,7 @@ export default function AboutUs() {
               />
               <span
                 className="text-[10px] uppercase tracking-[0.4em] font-medium"
-                style={{ color: "#6aaa8a" }}
+                style={{ color: "#3c6e55" }}
               >
                 IEEE IAS ISIMS SBC
               </span>
@@ -153,61 +154,73 @@ export default function AboutUs() {
               />
             </motion.a>
 
-            {/* ── Offerings: horizontal row ── */}
-            <div className="mt-12 grid grid-cols-3 gap-4">
+            {/* ── Offerings: responsive grid ── */}
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {offerings.map((item, i) => (
                 <motion.div
                   key={i}
                   {...fadeUp(0.25 + i * 0.08)}
-                  whileHover={{ y: -4 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="group flex flex-col gap-3 p-5 rounded-2xl"
-                  style={{
-                    background: "white",
-                    border: "1px solid rgba(35,129,85,0.1)",
-                    boxShadow: "0 2px 16px rgba(35,129,85,0.06)",
-                  }}
+                  className="h-full"
                 >
-                  {/* Icon */}
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-105"
-                    style={{
-                      background: "rgba(35,129,85,0.07)",
-                      border: "1px solid rgba(35,129,85,0.12)",
-                    }}
+                  <CursorSkewCard
+                    className="group relative h-full"
+                    haloClassName="-inset-3 blur-xl"
                   >
-                    <item.icon
-                      size={17}
-                      strokeWidth={1.6}
-                      style={{ color: "#238155" }}
-                    />
-                  </div>
+                    <div
+                      className="relative z-10 h-full flex flex-col gap-3 p-5 bg-white border border-[#238155]/10 group-hover:border-[#22c55e]/55 shadow-[0_2px_16px_rgba(35,129,85,0.06)] group-hover:shadow-[0_16px_42px_-6px_rgba(34,197,94,0.48),0_0_32px_rgba(52,211,153,0.38),0_4px_14px_rgba(35,129,85,0.2)] transition-all duration-300 overflow-hidden"
+                    >
+                      {/* Subtle inner radiant sheen */}
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                        style={{
+                          background:
+                            "radial-gradient(circle at 85% 10%, rgba(74,222,128,0.18) 0%, transparent 65%)",
+                        }}
+                      />
 
-                  {/* Title */}
-                  <p
-                    className="text-[13px] font-semibold leading-tight"
-                    style={{ color: "#1a5e3a" }}
-                  >
-                    {item.label}
-                  </p>
+                      {/* Icon */}
+                      <div
+                        className="relative z-10 w-10 h-10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#238155]/15"
+                        style={{
+                          background: "rgba(35,129,85,0.07)",
+                          border: "1px solid rgba(35,129,85,0.12)",
+                        }}
+                      >
+                        <item.icon
+                          size={17}
+                          strokeWidth={1.6}
+                          style={{ color: "#238155" }}
+                        />
+                      </div>
 
-                  {/* Desc: hidden on mobile */}
-                  <p
-                    className="hidden sm:block text-[12px] font-light leading-relaxed"
-                    style={{ color: "#7ab89a" }}
-                  >
-                    {item.desc}
-                  </p>
+                      {/* Title */}
+                      <p
+                        className="relative z-10 text-[13px] font-semibold leading-tight"
+                        style={{ color: "#1a5e3a" }}
+                      >
+                        {item.label}
+                      </p>
 
-                  {/* Bottom line */}
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: 24 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 + i * 0.08, duration: 0.5 }}
-                    className="h-px mt-auto"
-                    style={{ background: "#238155", opacity: 0.5 }}
-                  />
+                      {/* Desc */}
+                      <p
+                        className="relative z-10 text-[12px] font-normal leading-relaxed"
+                        style={{ color: "#4a7a60" }}
+                      >
+                        {item.desc}
+                      </p>
+
+                      {/* Bottom line */}
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: 24 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.4 + i * 0.08, duration: 0.5 }}
+                        className="relative z-10 h-px mt-auto transition-opacity duration-300 group-hover:opacity-90"
+                        style={{ background: "#238155", opacity: 0.5 }}
+                      />
+                    </div>
+                  </CursorSkewCard>
                 </motion.div>
               ))}
             </div>
@@ -225,98 +238,96 @@ export default function AboutUs() {
             }}
             className="flex-shrink-0 flex justify-center lg:justify-end"
           >
-            {/* Outer decorative ring */}
+            {/* Outer decorative ring + cursor-tracking skew & green radiant shadow */}
             <div className="relative">
-              <div
-                className="absolute -inset-4 rounded-[2.5rem]"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(35,129,85,0.08) 0%, transparent 70%)",
-                  border: "1px solid rgba(35,129,85,0.1)",
-                }}
-              />
-
-              {/* Card */}
-              <div
-                className="relative flex items-center justify-center rounded-[2rem] overflow-hidden"
-                style={{
-                  width: 300,
-                  height: 300,
-                  background: "white",
-                  border: "1px solid rgba(35,129,85,0.12)",
-                  boxShadow:
-                    "0 8px 60px rgba(35,129,85,0.1), 0 2px 8px rgba(0,0,0,0.04)",
-                }}
+              <CursorSkewCard
+                className="group relative"
+                haloClassName="-inset-6 blur-2xl"
               >
-                {/* Soft inner glow */}
                 <div
-                  className="absolute inset-0"
+                  className="pointer-events-none absolute -inset-4 transition-colors duration-500 group-hover:border-[#22c55e]/40"
                   style={{
                     background:
-                      "radial-gradient(circle at 50% 50%, rgba(35,129,85,0.06) 0%, transparent 70%)",
+                      "linear-gradient(135deg, rgba(35,129,85,0.08) 0%, transparent 70%)",
+                    border: "1px solid rgba(35,129,85,0.1)",
                   }}
                 />
 
-                {/* Corner ticks */}
-                {[
-                  {
-                    top: 16,
-                    left: 16,
-                    borderWidth: "2px 0 0 2px",
-                    borderRadius: "3px 0 0 0",
-                  },
-                  {
-                    top: 16,
-                    right: 16,
-                    borderWidth: "2px 2px 0 0",
-                    borderRadius: "0 3px 0 0",
-                  },
-                  {
-                    bottom: 16,
-                    left: 16,
-                    borderWidth: "0 0 2px 2px",
-                    borderRadius: "0 0 0 3px",
-                  },
-                  {
-                    bottom: 16,
-                    right: 16,
-                    borderWidth: "0 2px 2px 0",
-                    borderRadius: "0 0 3px 0",
-                  },
-                ].map((style, i) => (
-                  <span
-                    key={i}
-                    className="absolute w-5 h-5"
-                    style={{
-                      ...style,
-                      borderStyle: "solid",
-                      borderColor: "rgba(35,129,85,0.35)",
-                    }}
-                  />
-                ))}
-
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.88 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.25,
-                    ease: [0.22, 1, 0.36, 1],
+                {/* Card */}
+                <div
+                  className="relative z-10 flex items-center justify-center overflow-hidden bg-white border border-[#238155]/15 group-hover:border-[#22c55e]/60 shadow-[0_8px_60px_rgba(35,129,85,0.1),0_2px_8px_rgba(0,0,0,0.04)] group-hover:shadow-[0_22px_65px_-8px_rgba(34,197,94,0.55),0_0_48px_rgba(52,211,153,0.42)] transition-all duration-500"
+                  style={{
+                    width: 300,
+                    height: 300,
                   }}
                 >
-                  <Image
-                    src="/logoiasjdid.png"
-                    alt="IEEE IAS ISIMS SBC"
-                    width={220}
-                    height={220}
-                    className="object-contain relative z-10"
+                  {/* Soft inner glow */}
+                  <div
+                    className="absolute inset-0 opacity-70 group-hover:opacity-100 transition-opacity duration-500"
                     style={{
-                      filter: "drop-shadow(0 4px 20px rgba(35,129,85,0.2))",
+                      background:
+                        "radial-gradient(circle at 50% 50%, rgba(34,197,94,0.16) 0%, rgba(52,211,153,0.1) 45%, transparent 72%)",
                     }}
                   />
-                </motion.div>
-              </div>
+
+                  {/* Corner ticks */}
+                  {[
+                    {
+                      top: 16,
+                      left: 16,
+                      borderWidth: "2px 0 0 2px",
+                      borderRadius: "3px 0 0 0",
+                    },
+                    {
+                      top: 16,
+                      right: 16,
+                      borderWidth: "2px 2px 0 0",
+                      borderRadius: "0 3px 0 0",
+                    },
+                    {
+                      bottom: 16,
+                      left: 16,
+                      borderWidth: "0 0 2px 2px",
+                      borderRadius: "0 0 0 3px",
+                    },
+                    {
+                      bottom: 16,
+                      right: 16,
+                      borderWidth: "0 2px 2px 0",
+                      borderRadius: "0 0 3px 0",
+                    },
+                  ].map((style, i) => (
+                    <span
+                      key={i}
+                      className="absolute w-5 h-5 transition-colors duration-300"
+                      style={{
+                        ...style,
+                        borderStyle: "solid",
+                        borderColor: "rgba(35,129,85,0.35)",
+                      }}
+                    />
+                  ))}
+
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.88 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.25,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <Image
+                      src="/logoiasjdid.png"
+                      alt="IEEE IAS ISIMS SBC"
+                      width={220}
+                      height={220}
+                      className="object-contain relative z-10 transition-all duration-500 group-hover:scale-105 drop-shadow-[0_4px_20px_rgba(35,129,85,0.2)] group-hover:drop-shadow-[0_12px_32px_rgba(35,129,85,0.45)]"
+                    />
+                  </motion.div>
+                </div>
+              </CursorSkewCard>
 
               {/* Floating label below */}
               <motion.div
@@ -325,7 +336,7 @@ export default function AboutUs() {
               >
                 <p
                   className="text-[9px] uppercase tracking-[0.45em] font-medium"
-                  style={{ color: "#6aaa8a" }}
+                  style={{ color: "#4a7a60" }}
                 >
                   IEEE
                 </p>

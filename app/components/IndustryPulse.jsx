@@ -16,16 +16,12 @@ export default function IndustryPulse() {
   ];
 
   return (
-    <section ref={ref} className="relative py-12 md:py-16 overflow-hidden">
+    <section id="impact" ref={ref} className="relative py-12 md:py-16 overflow-hidden">
       {/* SCOPED BACKGROUND */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 bg-center bg-no-repeat bg-cover bg-scroll md:bg-fixed"
         style={{
           backgroundImage: "url('/bg.webp')",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundAttachment: "fixed", // Keeps the parallax effect safely
         }}
       />
 
@@ -58,14 +54,14 @@ export default function IndustryPulse() {
           className="text-center xl:text-left flex-shrink-0 xl:w-1/3 text-white"
         >
           <div className="flex items-center justify-center xl:justify-start gap-3 mb-4 opacity-90">
-             <Activity size={16} />
-             <span className="text-xs uppercase tracking-[0.3em] font-medium">Our Impact</span>
+             <Activity size={16} className="text-[#bbf7d0]" />
+             <span className="text-[10px] uppercase tracking-[0.45em] font-medium text-[#d1fae5]">Our Impact</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-wide leading-tight mb-4">
+          <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-tight mb-4">
             IAS ISIMS{" "}<br className="hidden xl:block" />
-            <span className="font-light">IN NUMBER</span>
+            <span className="font-bold text-[#bbf7d0]">in Numbers</span>
           </h2>
-          <p className="text-white/80 text-sm font-light tracking-wide leading-relaxed max-w-md mx-auto xl:mx-0">
+          <p className="text-white/85 text-sm font-light tracking-wide leading-relaxed max-w-md mx-auto xl:mx-0">
             Quantifiable metrics demonstrating our continuous commitment to industrial excellence.
           </p>
         </motion.div>
@@ -78,26 +74,23 @@ export default function IndustryPulse() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="group relative bg-black/40 backdrop-blur-sm border border-white/10 p-6 md:p-8 hover:-translate-y-1 hover:bg-black/60 hover:border-[#238155]/50 transition-all duration-300 flex flex-col items-center xl:items-start text-center xl:text-left shadow-2xl overflow-hidden"
+              className="group relative bg-black/40 backdrop-blur-sm border border-white/15 p-6 md:p-8 hover:-translate-y-1 hover:bg-black/55 hover:border-[#34d399]/50 transition-all duration-300 flex flex-col items-center xl:items-start text-center xl:text-left shadow-2xl overflow-hidden"
             >
-              {/* Corner accent (L shape) */}
-              <div className="absolute top-0 left-0 w-8 h-8 border-t-[3px] border-l-[3px] border-[#238155] group-hover:w-12 group-hover:h-12 transition-all duration-500" />
-              
-              <stat.icon className="w-8 h-8 text-[#238155] mb-6 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+              <stat.icon className="w-8 h-8 text-[#34d399] mb-6 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.6} />
               
               <div className="flex items-baseline gap-1 mb-2">
                   <motion.span
-                    className="text-4xl md:text-5xl font-black text-white tracking-tight"
+                    className="text-4xl md:text-5xl font-bold text-white tracking-tight"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ delay: index * 0.1 + 0.3, duration: 0.5, type: "spring" }}
                   >
                     {stat.value}
                   </motion.span>
-                  <span className="text-xl md:text-2xl font-black text-[#238155]">{stat.suffix}</span>
+                  <span className="text-xl md:text-2xl font-bold text-[#4ade80]">{stat.suffix}</span>
               </div>
               
-              <div className="text-[10px] md:text-xs uppercase tracking-wider font-bold text-white/60 group-hover:text-white/90 transition-colors">
+              <div className="text-[10px] md:text-xs uppercase tracking-wider font-semibold text-white/75 group-hover:text-white transition-colors">
                 {stat.label}
               </div>
             </motion.div>

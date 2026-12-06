@@ -17,38 +17,100 @@ const socialIcons = {
   email: RiMailLine,
 };
 
-function SocialBtn({ href, platform }) {
-  const Icon = socialIcons[platform];
+const socialPlatforms = [
+  { key: "instagram_url", platform: "instagram", label: "Instagram" },
+  { key: "facebook_url", platform: "facebook", label: "Facebook" },
+  { key: "linkedin_url", platform: "linkedin", label: "LinkedIn" },
+  { key: "email_url", platform: "email", label: "Email" },
+];
+
+function normalizeHref(href, platform) {
   if (!href) return null;
+  if (platform === "email" && !href.startsWith("mailto:") && !href.includes("://") && href.includes("@")) {
+    return `mailto:${href}`;
+  }
+  return href;
+}
+
+function SocialBtn({ href, platform, label, variant = "light", sizeClass = "w-8 h-8" }) {
+  const Icon = socialIcons[platform];
+  const resolvedHref = normalizeHref(href, platform);
+  if (!resolvedHref || !Icon) return null;
+
+  const variantClasses =
+    variant === "dark"
+      ? "bg-white/10 border border-[#3ecf8e]/35 text-white hover:bg-[#3ecf8e] hover:text-[#081c12] hover:border-[#3ecf8e]"
+      : "bg-white/95 border border-[#238155]/25 text-[#238155] hover:bg-[#238155] hover:text-white hover:border-[#238155]";
 
   return (
     <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="w-8 h-8 flex items-center justify-center transition-all duration-200"
-      style={{
-        background: "rgba(255,255,255,0.92)",
-        border: "1px solid rgba(35,129,85,0.2)",
-        color: "#238155",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.background = "#238155";
-        e.currentTarget.style.color = "white";
-        e.currentTarget.style.borderColor = "#238155";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.background = "rgba(255,255,255,0.92)";
-        e.currentTarget.style.color = "#238155";
-        e.currentTarget.style.borderColor = "rgba(35,129,85,0.2)";
-      }}
+      href={resolvedHref}
+      target={platform === "email" ? undefined : "_blank"}
+      rel={platform === "email" ? undefined : "noopener noreferrer"}
+      aria-label={label}
+      onClick={(e) => e.stopPropagation()}
+      className={`${sizeClass} flex items-center justify-center transition-all duration-200 ${variantClasses}`}
     >
-      <Icon size={13} />
+      <Icon size={variant === "dark" ? 15 : 13} />
     </a>
   );
 }
 
+function SocialLinksRow({ member, variant = "light", sizeClass = "w-8 h-8", className = "" }) {
+  const activeLinks = socialPlatforms.filter(({ key }) => Boolean(member[key]));
+  if (activeLinks.length === 0) return null;
+
+  return (
+    <div className={className}>
+      {activeLinks.map(({ key, platform, label }) => (
+        <SocialBtn
+          key={key}
+          href={member[key]}
+          platform={platform}
+          label={`${member.first_name} ${member.last_name} ${label}`}
+          variant={variant}
+          sizeClass={sizeClass}
+        />
+      ))}
+    </div>
+  );
+}
+
+function MemberInfoFooter({ member }) {
+  return (
+    <div
+      className="px-3.5 py-3.5 sm:px-4 sm:py-4 flex-grow flex flex-col"
+      style={{ borderTop: "1px solid rgba(35,129,85,0.08)" }}
+    >
+      <h3
+        className="text-[14px] sm:text-[15px] leading-snug mb-1.5"
+        style={{ color: "#0f3d25", fontWeight: 300 }}
+      >
+        {member.first_name}{" "}
+        <span style={{ fontWeight: 600 }}>{member.last_name}</span>
+      </h3>
+
+      <div className="flex items-center gap-2 mt-auto">
+        <div
+          className="w-4 sm:w-5 h-px flex-shrink-0"
+          style={{ background: "#238155" }}
+        />
+        <p
+          className="text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.3em]"
+          style={{ color: "#4a7a60", fontWeight: 500 }}
+        >
+          {member.position}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function TeamCard({ member, index }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const fullName = `${member.first_name} ${member.last_name}`;
+  const hasSocialLinks = socialPlatforms.some(({ key }) => Boolean(member[key]));
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 28 }}
@@ -59,87 +121,137 @@ function TeamCard({ member, index }) {
         delay: index * 0.06,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group relative w-full h-full"
+      className="relative w-full h-full"
     >
+      {/* Mobile layout (< md): keep classic card with always-visible social links */}
       <div
-        className="relative overflow-hidden transition-all duration-400 h-full flex flex-col"
-        style={{
-          background: "white",
-          border: "1px solid rgba(35,129,85,0.12)",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = "rgba(35,129,85,0.45)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = "rgba(35,129,85,0.12)";
-        }}
+        className="md:hidden relative overflow-hidden h-full flex flex-col bg-white shadow-[0_2px_16px_rgba(35,129,85,0.05)]"
+        style={{ border: "1px solid rgba(35,129,85,0.12)" }}
       >
-        <div
-          className="absolute top-0 left-0 right-0 h-[3px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-10"
-          style={{ background: "linear-gradient(90deg, #238155, #3ecf8e)" }}
-        />
-
         <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 flex-shrink-0">
           <Image
             src={member.image_url || "/placeholder-team.jpg"}
-            alt={`${member.first_name} ${member.last_name}`}
+            alt={fullName}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 767px) 50vw, 25vw"
+            className="object-cover"
           />
 
           <div
-            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+            className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to top, rgba(10,30,18,0.65) 0%, transparent 55%)",
+                "linear-gradient(to top, rgba(10,30,18,0.65) 0%, transparent 50%)",
             }}
           />
 
-          <div className="absolute bottom-3 left-3 flex gap-1.5 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-350">
-            {member.instagram_url && (
-              <SocialBtn href={member.instagram_url} platform="instagram" />
-            )}
-            {member.facebook_url && (
-              <SocialBtn href={member.facebook_url} platform="facebook" />
-            )}
-            {member.linkedin_url && (
-              <SocialBtn href={member.linkedin_url} platform="linkedin" />
-            )}
-            {member.email_url && (
-              <SocialBtn href={member.email_url} platform="email" />
-            )}
-          </div>
+          <SocialLinksRow
+            member={member}
+            variant="light"
+            sizeClass="w-7 h-7"
+            className="absolute bottom-2.5 left-2.5 z-10 flex flex-wrap gap-1"
+          />
         </div>
 
-        <div
-          className="px-4 py-4 flex-grow flex flex-col"
-          style={{ borderTop: "1px solid rgba(35,129,85,0.08)" }}
-        >
-          <h3
-            className="text-[15px] leading-snug mb-1.5"
-            style={{ color: "#0f3d25", fontWeight: 300 }}
-          >
-            {member.first_name}{" "}
-            <span style={{ fontWeight: 600 }}>{member.last_name}</span>
-          </h3>
+        <MemberInfoFooter member={member} />
+      </div>
 
-          <div className="flex items-center gap-2 mt-auto">
-            <div
-              className="w-5 h-px flex-shrink-0"
-              style={{ background: "#238155" }}
-            />
-            <p
-              className="text-[10px] uppercase tracking-[0.3em]"
-              style={{ color: "#6aaa8a", fontWeight: 500 }}
-            >
-              {member.position}
-            </p>
+      {/* Desktop / Tablet layout (>= md): 3D flip card — photo + name/position on front (no socials), details + socials on back */}
+      <div
+        className={`hidden md:block team-flip-card w-full h-full ${
+          isFlipped ? "is-flipped" : ""
+        }`}
+        onClick={() => setIsFlipped((prev) => !prev)}
+        onMouseLeave={() => setIsFlipped(false)}
+      >
+        <div className="team-flip-inner">
+          {/* Front side: image + name and position (no social links) */}
+          <div
+            className="team-flip-face team-flip-front overflow-hidden flex flex-col bg-white shadow-[0_2px_16px_rgba(35,129,85,0.06)]"
+            style={{ border: "1px solid rgba(35,129,85,0.12)" }}
+          >
+            <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 flex-shrink-0">
+              <Image
+                src={member.image_url || "/placeholder-team.jpg"}
+                alt={fullName}
+                fill
+                sizes="(max-width: 1279px) 33vw, 25vw"
+                className="object-cover"
+              />
+            </div>
+
+            <MemberInfoFooter member={member} />
           </div>
 
+          {/* Back side: name, position, and social links */}
           <div
-            className="absolute bottom-4 right-4 w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            style={{ background: "#238155" }}
-          />
+            className="team-flip-face team-flip-back overflow-hidden shadow-[0_12px_32px_rgba(8,28,18,0.22)]"
+            style={{
+              background: "linear-gradient(155deg, #0f3d25 0%, #081c12 100%)",
+              border: "1px solid rgba(62,207,142,0.3)",
+            }}
+          >
+            <div
+              className="absolute top-0 left-0 right-0 h-[3px] z-20"
+              style={{ background: "linear-gradient(90deg, #238155, #3ecf8e)" }}
+            />
+
+            {member.image_url && (
+              <Image
+                src={member.image_url}
+                alt=""
+                fill
+                sizes="(max-width: 1279px) 33vw, 25vw"
+                aria-hidden
+                className="object-cover opacity-[0.1] blur-[2px] pointer-events-none"
+              />
+            )}
+
+            <div
+              className="absolute inset-0 opacity-[0.07] pointer-events-none"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(45deg, #3ecf8e 0px, #3ecf8e 1px, transparent 1px, transparent 32px)",
+              }}
+            />
+
+            <div className="relative z-10 h-full flex flex-col justify-between p-6 text-left">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#3ecf8e]" />
+                <span className="text-[10px] uppercase tracking-[0.35em] text-[#a7f3d0]/80 font-medium">
+                  IEEE IAS ISIMS SBC
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-xl leading-snug text-white font-light">
+                  {member.first_name}{" "}
+                  <span className="font-bold">{member.last_name}</span>
+                </h3>
+
+                <div className="w-8 h-[2px] bg-[#3ecf8e] my-3" />
+
+                <p className="text-[11px] uppercase tracking-[0.25em] text-[#a7f3d0] font-medium">
+                  {member.position}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-white/10 min-h-[48px] flex items-center">
+                {hasSocialLinks ? (
+                  <SocialLinksRow
+                    member={member}
+                    variant="dark"
+                    sizeClass="w-9 h-9"
+                    className="flex flex-wrap gap-2"
+                  />
+                ) : (
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-white/45">
+                    ISIMS Student Branch
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -209,9 +321,43 @@ export default function Team() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#238155]"></div>
-      </div>
+      <section
+        id="team"
+        aria-busy="true"
+        aria-label="Loading leadership team"
+        className="relative w-full overflow-hidden py-24"
+        style={{
+          background: "linear-gradient(160deg, #ffffff 0%, #f4faf7 100%)",
+        }}
+      >
+        <div className="relative max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14 animate-pulse">
+            <div>
+              <div className="h-3 w-36 bg-[#238155]/15 mb-4" />
+              <div className="h-10 w-64 bg-[#238155]/15" />
+            </div>
+            <div className="flex gap-2">
+              <div className="h-10 w-24 bg-[#238155]/10 border border-[#238155]/15" />
+              <div className="h-10 w-24 bg-[#238155]/10 border border-[#238155]/15" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 animate-pulse">
+            {Array.from({ length: cols * 2 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex flex-col bg-white border border-[#238155]/10 shadow-[0_2px_16px_rgba(35,129,85,0.04)] overflow-hidden"
+              >
+                <div className="aspect-[3/4] bg-[#238155]/10" />
+                <div className="px-3.5 py-3.5 sm:px-4 sm:py-4 border-t border-[#238155]/10 space-y-2.5">
+                  <div className="h-4 w-3/4 bg-[#238155]/15" />
+                  <div className="h-3 w-1/2 bg-[#238155]/10" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     );
   }
 
